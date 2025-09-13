@@ -1,8 +1,13 @@
-import React from 'react';
+export function Card({ children, className = '', variant = 'simple' }) {
+  const baseClasses = 'bg-surface rounded-lg shadow-card';
+  
+  const variants = {
+    simple: 'p-4',
+    compact: 'p-3'
+  };
 
-export function Card({ children, className = '' }) {
   return (
-    <div className={`bg-surface rounded-lg shadow-card border border-gray-700 ${className}`}>
+    <div className={`${baseClasses} ${variants[variant]} ${className}`}>
       {children}
     </div>
   );
